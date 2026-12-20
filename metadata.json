@@ -1,0 +1,6 @@
+{
+  "name": "FixCare - ระบบแจ้งซ่อมออนไลน์",
+  "description": "ระบบแจ้งซ่อมออนไลน์พร้อมเชื่อมต่อ Google Sheets ระบบสมาชิก ระบบหลังบ้านผู้ดูแล และเลือกธีมตกแต่งเคลื่อนไหวได้ 7 ธีม",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

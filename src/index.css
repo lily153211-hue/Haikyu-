@@ -1,0 +1,423 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", "Noto Sans Thai", system-ui, sans-serif;
+    --font-body: "Noto Sans Thai", "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+    /* Default Theme: Snowfall (หิมะตก) */
+    --theme-bg: #eef5fb;
+    --theme-bg-gradient: linear-gradient(180deg, #dbeafe 0%, #eff6ff 42%, #f8fbff 100%);
+    --theme-surface: rgba(255, 255, 255, 0.9);
+    --theme-surface-solid: #ffffff;
+    --theme-surface-alt: #f0f6fc;
+    --theme-text: #0f2942;
+    --theme-text-muted: #4b6580;
+    --theme-border: rgba(56, 114, 168, 0.16);
+    --theme-border-strong: rgba(56, 114, 168, 0.28);
+    --theme-accent: #1d6fa5;
+    --theme-accent-hover: #155885;
+    --theme-accent-soft: rgba(29, 111, 165, 0.1);
+    --theme-accent-contrast: #ffffff;
+    --theme-header-bg: rgba(244, 249, 255, 0.86);
+    --theme-hero-scrim: linear-gradient(135deg, rgba(15, 41, 66, 0.72) 0%, rgba(29, 111, 165, 0.45) 100%);
+    --theme-shadow: 0 12px 32px -12px rgba(15, 41, 66, 0.12);
+    --theme-deco-1: #93c5fd;
+    --theme-deco-2: #e0f2fe;
+    --theme-deco-3: #f59e0b;
+  }
+
+  /* 1. Winter Snowfall */
+  [data-theme="snow"] {
+    --theme-bg: #eef5fb;
+    --theme-bg-gradient: linear-gradient(180deg, #d8ebfa 0%, #eef5fc 42%, #f8fbff 100%);
+    --theme-surface: rgba(255, 255, 255, 0.9);
+    --theme-surface-solid: #ffffff;
+    --theme-surface-alt: #edf5fc;
+    --theme-text: #0f2942;
+    --theme-text-muted: #47627d;
+    --theme-border: rgba(30, 96, 150, 0.16);
+    --theme-border-strong: rgba(30, 96, 150, 0.3);
+    --theme-accent: #1b6ca8;
+    --theme-accent-hover: #135384;
+    --theme-accent-soft: rgba(27, 108, 168, 0.1);
+    --theme-accent-contrast: #ffffff;
+    --theme-header-bg: rgba(244, 249, 255, 0.88);
+    --theme-hero-scrim: linear-gradient(135deg, rgba(10, 37, 64, 0.78) 0%, rgba(27, 108, 168, 0.48) 100%);
+    --theme-shadow: 0 14px 36px -14px rgba(15, 41, 66, 0.14);
+    --theme-deco-1: #7cc0f5;
+    --theme-deco-2: #ffffff;
+    --theme-deco-3: #fbbf24;
+  }
+
+  /* 2. Autumn Breeze */
+  [data-theme="autumn"] {
+    --theme-bg: #faf3ea;
+    --theme-bg-gradient: linear-gradient(180deg, #f5e2cb 0%, #faf2e6 45%, #fdfaf5 100%);
+    --theme-surface: rgba(255, 252, 247, 0.92);
+    --theme-surface-solid: #fffcf7;
+    --theme-surface-alt: #f5ebe0;
+    --theme-text: #3a2417;
+    --theme-text-muted: #6f4e37;
+    --theme-border: rgba(154, 79, 32, 0.16);
+    --theme-border-strong: rgba(154, 79, 32, 0.3);
+    --theme-accent: #b84a1e;
+    --theme-accent-hover: #963914;
+    --theme-accent-soft: rgba(184, 74, 30, 0.1);
+    --theme-accent-contrast: #ffffff;
+    --theme-header-bg: rgba(253, 247, 239, 0.88);
+    --theme-hero-scrim: linear-gradient(135deg, rgba(58, 36, 23, 0.78) 0%, rgba(168, 72, 24, 0.44) 100%);
+    --theme-shadow: 0 14px 34px -14px rgba(92, 48, 22, 0.14);
+    --theme-deco-1: #d97706;
+    --theme-deco-2: #c2410c;
+    --theme-deco-3: #f59e0b;
+  }
+
+  /* 3. Sakura Spring */
+  [data-theme="sakura"] {
+    --theme-bg: #fdf2f5;
+    --theme-bg-gradient: linear-gradient(180deg, #fce2ea 0%, #fdf1f5 48%, #fffafb 100%);
+    --theme-surface: rgba(255, 252, 253, 0.92);
+    --theme-surface-solid: #fffcfd;
+    --theme-surface-alt: #f9eaf0;
+    --theme-text: #3d1d2b;
+    --theme-text-muted: #784b5d;
+    --theme-border: rgba(190, 75, 118, 0.16);
+    --theme-border-strong: rgba(190, 75, 118, 0.3);
+    --theme-accent: #c43f74;
+    --theme-accent-hover: #a32f5e;
+    --theme-accent-soft: rgba(196, 63, 116, 0.1);
+    --theme-accent-contrast: #ffffff;
+    --theme-header-bg: rgba(255, 246, 249, 0.88);
+    --theme-hero-scrim: linear-gradient(135deg, rgba(61, 29, 43, 0.74) 0%, rgba(196, 63, 116, 0.42) 100%);
+    --theme-shadow: 0 14px 34px -14px rgba(130, 42, 74, 0.14);
+    --theme-deco-1: #f472b6;
+    --theme-deco-2: #fbcfe8;
+    --theme-deco-3: #fda4af;
+  }
+
+  /* 4. Forest Rain */
+  [data-theme="forest"] {
+    --theme-bg: #edf4ef;
+    --theme-bg-gradient: linear-gradient(180deg, #dcebe0 0%, #eef5f0 45%, #f7fbf8 100%);
+    --theme-surface: rgba(252, 255, 253, 0.92);
+    --theme-surface-solid: #fcfffd;
+    --theme-surface-alt: #e4efe7;
+    --theme-text: #183226;
+    --theme-text-muted: #456656;
+    --theme-border: rgba(34, 102, 70, 0.16);
+    --theme-border-strong: rgba(34, 102, 70, 0.3);
+    --theme-accent: #1f7a53;
+    --theme-accent-hover: #175e40;
+    --theme-accent-soft: rgba(31, 122, 83, 0.1);
+    --theme-accent-contrast: #ffffff;
+    --theme-header-bg: rgba(242, 249, 244, 0.88);
+    --theme-hero-scrim: linear-gradient(135deg, rgba(16, 46, 33, 0.8) 0%, rgba(31, 122, 83, 0.42) 100%);
+    --theme-shadow: 0 14px 34px -14px rgba(24, 50, 38, 0.13);
+    --theme-deco-1: #34d399;
+    --theme-deco-2: #6ee7b7;
+    --theme-deco-3: #059669;
+  }
+
+  /* 5. Starry Midnight (Dark) */
+  [data-theme="midnight"] {
+    --theme-bg: #0c1426;
+    --theme-bg-gradient: linear-gradient(180deg, #070d1b 0%, #0e1930 52%, #13213d 100%);
+    --theme-surface: rgba(21, 33, 59, 0.88);
+    --theme-surface-solid: #15213b;
+    --theme-surface-alt: #1b2a4a;
+    --theme-text: #eef4ff;
+    --theme-text-muted: #9eb1cf;
+    --theme-border: rgba(148, 179, 232, 0.18);
+    --theme-border-strong: rgba(148, 179, 232, 0.34);
+    --theme-accent: #e5b84b;
+    --theme-accent-hover: #cfa033;
+    --theme-accent-soft: rgba(229, 184, 75, 0.14);
+    --theme-accent-contrast: #0c1426;
+    --theme-header-bg: rgba(10, 18, 34, 0.88);
+    --theme-hero-scrim: linear-gradient(135deg, rgba(7, 13, 27, 0.82) 0%, rgba(28, 49, 92, 0.56) 100%);
+    --theme-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.52);
+    --theme-deco-1: #fde68a;
+    --theme-deco-2: #93c5fd;
+    --theme-deco-3: #a7f3d0;
+  }
+
+  /* 6. Coastal Ocean */
+  [data-theme="ocean"] {
+    --theme-bg: #eaf6f7;
+    --theme-bg-gradient: linear-gradient(180deg, #d1edf0 0%, #eaf7f8 46%, #f5fcfc 100%);
+    --theme-surface: rgba(252, 255, 255, 0.92);
+    --theme-surface-solid: #fcffff;
+    --theme-surface-alt: #e1f2f4;
+    --theme-text: #0f333a;
+    --theme-text-muted: #3d6972;
+    --theme-border: rgba(15, 118, 133, 0.16);
+    --theme-border-strong: rgba(15, 118, 133, 0.3);
+    --theme-accent: #0d7a8a;
+    --theme-accent-hover: #095e6b;
+    --theme-accent-soft: rgba(13, 122, 138, 0.1);
+    --theme-accent-contrast: #ffffff;
+    --theme-header-bg: rgba(240, 250, 251, 0.88);
+    --theme-hero-scrim: linear-gradient(135deg, rgba(12, 49, 58, 0.78) 0%, rgba(13, 122, 138, 0.45) 100%);
+    --theme-shadow: 0 14px 34px -14px rgba(15, 51, 58, 0.14);
+    --theme-deco-1: #22d3ee;
+    --theme-deco-2: #a5f3fc;
+    --theme-deco-3: #f59e0b;
+  }
+
+  /* 7. Lantern Festival (Warm Dark) */
+  [data-theme="lantern"] {
+    --theme-bg: #1e1226;
+    --theme-bg-gradient: linear-gradient(180deg, #160c1d 0%, #241430 48%, #341b2c 100%);
+    --theme-surface: rgba(45, 27, 56, 0.88);
+    --theme-surface-solid: #2d1b38;
+    --theme-surface-alt: #3a2346;
+    --theme-text: #fdf2e6;
+    --theme-text-muted: #cfaec9;
+    --theme-border: rgba(245, 177, 94, 0.22);
+    --theme-border-strong: rgba(245, 177, 94, 0.4);
+    --theme-accent: #f59e0b;
+    --theme-accent-hover: #d97706;
+    --theme-accent-soft: rgba(245, 158, 11, 0.16);
+    --theme-accent-contrast: #1e1226;
+    --theme-header-bg: rgba(24, 13, 31, 0.9);
+    --theme-hero-scrim: linear-gradient(135deg, rgba(22, 12, 29, 0.82) 0%, rgba(154, 52, 18, 0.46) 100%);
+    --theme-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.55);
+    --theme-deco-1: #fbbf24;
+    --theme-deco-2: #fb923c;
+    --theme-deco-3: #fde68a;
+  }
+
+  html,
+  body {
+    font-family: var(--font-body);
+    background-color: var(--theme-bg);
+    color: var(--theme-text);
+    min-height: 100%;
+    transition: background-color 280ms ease, color 220ms ease;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.theme-canvas {
+  background: var(--theme-bg-gradient);
+}
+
+.theme-card {
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border);
+  box-shadow: var(--theme-shadow);
+  backdrop-filter: blur(12px);
+}
+
+.theme-card-flat {
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border);
+}
+
+.theme-surface-alt {
+  background: var(--theme-surface-alt);
+}
+
+.theme-header {
+  background: var(--theme-header-bg);
+  border-bottom: 1px solid var(--theme-border);
+  backdrop-filter: blur(14px);
+}
+
+.theme-btn-primary {
+  background: var(--theme-accent);
+  color: var(--theme-accent-contrast);
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), transform 140ms ease;
+}
+
+.theme-btn-primary:hover:not(:disabled) {
+  background: var(--theme-accent-hover);
+}
+
+.theme-btn-primary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.theme-btn-ghost {
+  background: transparent;
+  color: var(--theme-text);
+  border: 1px solid var(--theme-border-strong);
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.theme-btn-ghost:hover:not(:disabled) {
+  background: var(--theme-accent-soft);
+  border-color: var(--theme-accent);
+}
+
+.theme-input {
+  background: var(--theme-surface-solid);
+  color: var(--theme-text);
+  border: 1px solid var(--theme-border-strong);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.theme-input::placeholder {
+  color: var(--theme-text-muted);
+  opacity: 0.72;
+}
+
+.theme-input:focus {
+  outline: none;
+  border-color: var(--theme-accent);
+  box-shadow: 0 0 0 3px var(--theme-accent-soft);
+}
+
+/* Gentle theme decoration animations */
+@keyframes twinkleGlow {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+@keyframes gentleSway {
+  0%, 100% { transform: rotate(-2deg) translateY(0); }
+  50% { transform: rotate(2deg) translateY(3px); }
+}
+
+@keyframes waveShift {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(-3%); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes charmSwing {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+@keyframes mascotBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes popBounce {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.22) rotate(-8deg); }
+  70% { transform: scale(0.94) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.anim-twinkle {
+  animation: twinkleGlow 2.8s ease-in-out infinite;
+}
+
+.anim-sway {
+  animation: gentleSway 5.5s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+.anim-wave {
+  animation: waveShift 12s ease-in-out infinite;
+}
+
+.anim-charm {
+  animation: charmSwing 3.4s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+.anim-mascot {
+  animation: mascotBob 3.2s ease-in-out infinite;
+}
+
+.anim-pop {
+  animation: popBounce 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes santaSleighFly {
+  0% { transform: translateX(-280px) translateY(10px) rotate(-2deg); opacity: 0; }
+  6% { opacity: 0.92; }
+  50% { transform: translateX(52vw) translateY(-14px) rotate(1deg); opacity: 0.92; }
+  94% { opacity: 0.92; }
+  100% { transform: translateX(calc(100vw + 280px)) translateY(6px) rotate(-2deg); opacity: 0; }
+}
+
+@keyframes santaWave {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(16deg); }
+}
+
+.anim-sleigh {
+  animation: santaSleighFly 24s linear infinite;
+}
+
+.anim-santa-wave {
+  animation: santaWave 1.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+}
+
+.theme-card-interactive {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms ease, border-color 180ms ease;
+}
+
+.theme-card-interactive:hover {
+  transform: translateY(-3px);
+  border-color: var(--theme-accent);
+}
+
+/* Official Google Sign-In Button styling */
+.gsi-material-button {
+  user-select: none;
+  appearance: none;
+  background-color: #ffffff;
+  border: 1px solid #dadce0;
+  border-radius: 10px;
+  color: #1f1f1f;
+  cursor: pointer;
+  font-family: "Plus Jakarta Sans", "Noto Sans Thai", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  height: 44px;
+  padding: 0 18px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: background-color 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  width: 100%;
+}
+
+.gsi-material-button:hover:not(:disabled) {
+  background-color: #f7f8f9;
+  border-color: #c2c6cc;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.gsi-material-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-twinkle,
+  .anim-sway,
+  .anim-wave,
+  .anim-charm,
+  .anim-mascot,
+  .anim-pop,
+  .anim-sleigh,
+  .anim-santa-wave {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "admin": {
+    "username": "Lily",
+    "passwordHash": null
+  },
+  "users": [],
+  "tickets": [],
+  "announcements": [],
+  "settings": {
+    "organizationName": "แจ้งซ่อมออนไลน์",
+    "maintenanceNotice": "",
+    "defaultSpreadsheetId": "",
+    "defaultSheetName": ""
+  },
+  "ticketCounter": 1000
+}
